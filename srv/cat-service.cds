@@ -1,19 +1,31 @@
 using {salesorders.db as db} from '../db/datamodel';
 
 
-service CatalogService @(path: 'CatalogService') {
+service CatalogService @(path: 'CatalogService',requires:'authenticated-user') {
 
 
    entity BusinessPartnerService as projection on db.master.businesspartner;
 
+   /*entity AddressService @(restrict :[
+      {
+         grant : ['READ'],
+         to : 'Viewer',
+         where: 'COUNTRY = $user.myCountry'
+      },
+      {
+         grant : ['WRITE'],
+         to : 'Admin'
+      }
+   ])    as projection on db.master.address;*/
 
-   @Capabilities: {
+
+   /*@Capabilities: {
       Readable,
       Insertable
    }
+   entity AddressService         as projection on db.master.address;*/
+
    entity AddressService         as projection on db.master.address;
-
-
    entity EmployeeService        as projection on db.master.emplyees;
 
 
